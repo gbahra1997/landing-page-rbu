@@ -1,0 +1,163 @@
+import Image from 'next/image';
+
+interface StepItem {
+  number: string;
+  badgeColor: 'red' | 'dark';
+  eyebrow: string;
+  title: string;
+  description: string;
+  footerLabel: string;
+  footerColor: 'red' | 'dark';
+}
+
+const STEPS: StepItem[] = [
+  {
+    number: '01',
+    badgeColor: 'red',
+    eyebrow: '3–5 MINUTES',
+    title: 'Register & Apply',
+    description:
+      'Fill out the online application form with your personal and qualifying academic details.',
+    footerLabel: 'Step 1: Initiation',
+    footerColor: 'red',
+  },
+  {
+    number: '02',
+    badgeColor: 'dark',
+    eyebrow: 'FINAL ENROLMENT',
+    title: 'Application Fee',
+    description:
+      'Complete the nominal application fee via secure payment gateways, net banking, or UPI modes.',
+    footerLabel: 'Step 2: Scrutiny',
+    footerColor: 'dark',
+  },
+  {
+    number: '03',
+    badgeColor: 'dark',
+    eyebrow: 'FINAL ENROLMENT',
+    title: 'Confirm & Pay Fees',
+    description:
+      'Receive your provisional admission offer letter, select your eligible scholarship concession, and deposit course fees.',
+    footerLabel: 'Step 3: Processing',
+    footerColor: 'dark',
+  },
+  {
+    number: '04',
+    badgeColor: 'red',
+    eyebrow: 'WITHIN 24–48 HRS',
+    title: 'Submit Documents',
+    description:
+      'Upload mark sheets, entrance scorecards (if applicable), and qualifying certificates easily.',
+    footerLabel: 'Step 4: Allotment',
+    footerColor: 'red',
+  },
+];
+
+export default function JourneySteps() {
+  return (
+    <section className="relative w-full overflow-hidden py-16 sm:py-20 bg-[#F9F6F5]">
+      {/* Background Campus Photo */}
+      <Image
+        src="/journey/bg.webp"
+        alt="Students walking on Rayat Bahra Professional University campus"
+        fill
+        sizes="100vw"
+        className="object-cover object-right"
+      />
+
+      {/* Soft Left-to-Right White/Cream Gradient Overlay for Readability */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FBF7F6]/95 via-[#FBF7F6]/80 to-[#FBF7F6]/25"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading & Subtitle */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-[34px] text-[#0F172A] tracking-tight leading-snug">
+            <span className="font-bold">Your Journey to</span>{' '}
+            <span className="font-normal">
+              Rayat Bahra University Starts Here
+            </span>
+          </h2>
+          <p className="mt-2.5 font-sans text-[14px] font-normal text-[#475569] leading-relaxed max-w-xl mx-auto">
+            A fast, transparent, 4-step digital pathway designed for seamless application,
+            fast verification, and immediate provisional seat lock.
+          </p>
+        </div>
+
+        {/* 4 Step Cards with Red Connector Dashes on Desktop */}
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          {STEPS.map((step, idx) => (
+            <div key={step.number} className="relative flex">
+              {/* Connector Line Between Cards (Desktop) */}
+              {idx < STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="hidden lg:block absolute -right-4 top-10 w-2.5 h-[2px] bg-[#D31126] z-20"
+                />
+              )}
+
+              <div className="w-full rounded-2xl bg-white/95 backdrop-blur-xs border border-gray-100 p-6 shadow-[0_8px_28px_rgba(0,0,0,0.06)] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                  {/* Number Badge */}
+                  <div
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl font-display text-sm font-extrabold text-white shadow-xs ${
+                      step.badgeColor === 'red' ? 'bg-[#D31126]' : 'bg-[#0F172A]'
+                    }`}
+                  >
+                    {step.number}
+                  </div>
+
+                  {/* Eyebrow */}
+                  <p className="mt-5 font-sans text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                    {step.eyebrow}
+                  </p>
+
+                  {/* Title */}
+                  <h3 className="mt-1 font-display text-base font-bold text-[#111827]">
+                    {step.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="mt-2 font-sans text-[12px] font-normal text-gray-500 leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+
+                {/* Bottom Step Footer */}
+                <div className="mt-6 pt-3.5 border-t border-gray-100">
+                  <span
+                    className={`font-display text-[12px] font-bold ${
+                      step.footerColor === 'red' ? 'text-[#D31126]' : 'text-[#0F172A]'
+                    }`}
+                  >
+                    {step.footerLabel}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA Button & Trust Indicators */}
+        <div className="mt-10 text-center">
+          <a
+            href="#apply-form"
+            className="inline-flex items-center justify-center rounded-lg bg-[#D31126] px-7 py-3.5 font-display text-[12px] font-bold uppercase tracking-wider text-white shadow-md hover:bg-[#b50e20] transition-colors"
+          >
+            APPLY TODAY (TAKES ONLY 3-5 MINS)
+          </a>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-sans text-[12px] font-medium text-gray-600">
+            <span>100% Paperless Process</span>
+            <span className="text-gray-400">•</span>
+            <span>24/7 Secure Document Confirmation</span>
+            <span className="text-gray-400">•</span>
+            <span>Dedicated Helpline Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
