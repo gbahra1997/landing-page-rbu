@@ -12,7 +12,7 @@ interface AnnouncementItem {
 const ANNOUNCEMENTS: AnnouncementItem[] = [
   {
     tag: 'NEW',
-    text: 'Admissions Open for Session 2026–27 across 200+ UG, PG, Diploma & Ph.D. Programs — Apply Online Now',
+    text: 'Admissions Open for Session 2027–28 across 200+ UG, PG, Diploma & Ph.D. Programs — Apply Online Now',
     href: '#apply-form',
   },
   {

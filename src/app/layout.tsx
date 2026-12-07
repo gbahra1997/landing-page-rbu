@@ -41,9 +41,9 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Rayat Bahra Professional University | Admissions & Scholarships 2027',
+  title: 'Rayat Bahra University | Admissions & Scholarships 2027',
   description:
-    'Apply for RBGSET 2027 and earn up to 100% merit scholarships at Rayat Bahra Professional University.',
+    'Apply for RBGSET 2027 and earn up to 100% merit scholarships at Rayat Bahra University.',
 };
 
 export default function RootLayout({

@@ -101,10 +101,10 @@ export default function RbgsetTiers() {
           </p>
         </div>
 
-        {/* Main Box: Distinctive Features of RBGSET 2026 Test Slabs */}
+        {/* Main Box: Distinctive Features of RBGSET 2027 Test Slabs */}
         <div className="rounded-2xl border border-gray-200/90 bg-white/90 backdrop-blur-xs p-5 sm:p-7 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
           <h3 className="font-display text-sm sm:text-base font-bold text-[#111827] mb-5">
-            Distinctive Features of RBGSET 2026 Test Slabs
+            Distinctive Features of RBGSET 2027 Test Slabs
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -135,13 +135,14 @@ export default function RbgsetTiers() {
                 Fast-track scholarship merit slot allotment with instant evaluation upon
                 submission.
               </p>
-              <a
-                href="#apply-form"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#D31126] px-5 py-3 font-display text-[12px] font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#b50e20] transition-colors"
+              <button
+                type="button"
+                data-open-apply-modal
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#D31126] px-5 py-3 font-display text-[12px] font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#b50e20] transition-colors cursor-pointer"
               >
                 <span>APPLY FOR RBGSET SCHOLARSHIP</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
-              </a>
+              </button>
               <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-gray-400">
                 FREE MOCK TEST INCLUDED • FAST RESULTS
               </p>
@@ -185,16 +186,17 @@ export default function RbgsetTiers() {
               RBU Alumni Higher Education Scholarship
             </h3>
             <p className="mt-0.5 font-sans text-[12px] font-normal text-gray-500">
-              Exclusive continuing education discount for RBPU graduates transitioning to PG or
+              Exclusive continuing education discount for RBU graduates transitioning to PG or
               Ph.D. programs.
             </p>
           </div>
-          <a
-            href="#apply-form"
-            className="shrink-0 rounded-lg bg-[#0F172A] px-5 py-2.5 font-display text-[12px] font-bold uppercase tracking-wider text-white hover:bg-gray-800 transition-colors"
+          <button
+            type="button"
+            data-open-apply-modal
+            className="shrink-0 rounded-lg bg-[#0F172A] px-5 py-2.5 font-display text-[12px] font-bold uppercase tracking-wider text-white hover:bg-gray-800 transition-colors cursor-pointer"
           >
             APPLY NOW
-          </a>
+          </button>
         </div>
       </div>
     </section>

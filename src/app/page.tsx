@@ -17,40 +17,40 @@ import FaqSection from './components/home/FaqSection';
 import CtaSection from './components/home/CtaSection';
 import TopBar from './components/layout/TopBar';
 import AnnouncementBar from './components/layout/AnnouncementBar';
+import ApplyModalProvider from './components/modals/ApplyModalProvider';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-gray-900">
-      <TopBar />
-      {/* Top Sticky Header */}
-      <Header />
+    <ApplyModalProvider>
+      <div className="min-h-screen flex flex-col bg-white text-gray-900">
+        <TopBar />
+        {/* Top Sticky Header */}
+        <Header />
 
-      {/* Main Landing Content */}
-      <main className="flex-1">
-        <HeroSection />
-        <HighlightsStrip />
-        <Recognition />
-        <KeyHighlightMetrics />
-        <Programs />
-        <Pillars />
-        <AchieveBanner />
-        <RbgsetTiers />
-        <CampusLife />
-        <JourneySteps />
-        <Infrastructure />
-        <Testimonials />
-        <Recruiters />
-        <FaqSection />
-        <CtaSection />
-    
+        {/* Main Landing Content */}
+        <main className="flex-1">
+          <HeroSection />
+          <HighlightsStrip />
+          <Recognition />
+          <KeyHighlightMetrics />
+          <Programs />
+          <Pillars />
+          <AchieveBanner />
+          <RbgsetTiers />
+          <CampusLife />
+          <JourneySteps />
+          <Infrastructure />
+          <Testimonials />
+          <Recruiters />
+          <FaqSection />
+          <CtaSection />
+        </main>
 
-        {/* Next sections (Stats Bar, Courses Offered, Admission Process, etc.) will go here */}
-      </main>
+        {/* Bottom University Footer */}
+        <Footer />
 
-      {/* Bottom University Footer */}
-      <Footer />
-
-      <AnnouncementBar />
-    </div>
+        <AnnouncementBar />
+      </div>
+    </ApplyModalProvider>
   );
 }
