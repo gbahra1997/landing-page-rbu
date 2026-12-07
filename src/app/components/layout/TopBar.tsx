@@ -7,7 +7,7 @@ export default function TopBar() {
         {/* Left Side: Inter 10px */}
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3.5 font-sans text-[12px] leading-none">
           <span className="font-medium tracking-wide text-[#F4B8B8] uppercase">
-            ADMISSIONS OPEN FOR SESSION 2026-27
+            ADMISSIONS OPEN FOR SESSION 2027-28
           </span>
 
           <span

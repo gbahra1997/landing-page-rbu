@@ -3,6 +3,13 @@
 import { useState, FormEvent } from 'react';
 import Image from 'next/image';
 import { RotateCw } from 'lucide-react';
+import {
+  INDIAN_STATES_AND_UTS,
+  PROGRAM_OPTIONS,
+  PROGRAM_SPECIALIZATIONS,
+  DEFAULT_PROGRAM,
+  DEFAULT_SPECIALIZATION,
+} from '@/app/data/admissionFormData';
 
 interface HeroFormState {
   fullName: string;
@@ -16,7 +23,7 @@ interface HeroFormState {
   consent: boolean;
 }
 
-const CAPTCHA_POOL = ['RB74X9', 'RBG202', 'UNI94K', 'EDU58M', 'RBPU27'];
+const CAPTCHA_POOL = ['RB74X9', 'RBG202', 'UNI94K', 'EDU58M', 'RBU27G'];
 
 export default function HeroSection() {
   const [captchaCode, setCaptchaCode] = useState<string>('RB74X9');
@@ -29,8 +36,8 @@ export default function HeroSection() {
     mobile: '',
     state: '',
     city: '',
-    program: '',
-    specialization: '',
+    program: DEFAULT_PROGRAM,
+    specialization: DEFAULT_SPECIALIZATION,
     captchaInput: '',
     consent: false,
   });
@@ -54,9 +61,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#F9F9FB] via-white to-[#F7F8FA] pt-5 pb-8 lg:pt-6 lg:pb-0 border-b border-gray-100">
-      {/* Light Red Watermark Text: Moved Upward Right Below the 100% Box */}
-      
-        <div
+      {/* Light Red Watermark Text */}
+      <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 bottom-10 sm:bottom-12 lg:bottom-14 z-20 flex flex-col gap-3 sm:gap-4 lg:gap-5 items-start justify-end overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
@@ -134,15 +140,15 @@ export default function HeroSection() {
           </div>
 
           {/* CENTER COLUMN: Student Hero Image (z-10) */}
-          <div className="lg:col-span-4 flex justify-center self-start order-last lg:order-none relative z-10 lg:-mt-3">
+<div className="lg:col-span-4 flex justify-center items-end self-end order-last lg:order-none relative z-10 mt-6 lg:mt-0">
             <div className="relative w-72 h-[380px] sm:w-80 sm:h-[440px] lg:w-[126%] lg:-mx-[13%] lg:h-[600px]">
               <Image
-                src="/hero/hero-girl.webp"
+                src="/hero/hero-bg.webp"
                 alt="Rayat Bahra University Student"
                 fill
                 priority
                 sizes="(max-width: 1024px) 320px, 480px"
-                className="object-cover object-top"
+                className="object-cover object-bottom"
               />
             </div>
           </div>
@@ -262,13 +268,11 @@ export default function HeroSection() {
                         className="w-full rounded-md bg-[#F3F4F6] border border-transparent px-2.5 py-1.5 font-sans text-[12px] font-normal text-gray-700 focus:border-[#D31126] focus:bg-white focus:outline-none transition-colors"
                       >
                         <option value="">Choose State</option>
-                        <option value="Punjab">Punjab</option>
-                        <option value="Chandigarh">Chandigarh</option>
-                        <option value="Haryana">Haryana</option>
-                        <option value="Himachal Pradesh">Himachal Pradesh</option>
-                        <option value="Jammu & Kashmir">Jammu &amp; Kashmir</option>
-                        <option value="Uttarakhand">Uttarakhand</option>
-                        <option value="Other">Other</option>
+                        {INDIAN_STATES_AND_UTS.map((stateName) => (
+                          <option key={stateName} value={stateName}>
+                            {stateName}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -298,19 +302,23 @@ export default function HeroSection() {
                       <select
                         required
                         value={formData.program}
-                        onChange={(e) =>
-                          setFormData({ ...formData, program: e.target.value })
-                        }
+                        onChange={(e) => {
+                          const nextProgram = e.target.value;
+                          const nextSpecs =
+                            PROGRAM_SPECIALIZATIONS[nextProgram] ?? [];
+                          setFormData({
+                            ...formData,
+                            program: nextProgram,
+                            specialization: nextSpecs[0] ?? '',
+                          });
+                        }}
                         className="w-full rounded-md bg-[#F3F4F6] border border-transparent px-2.5 py-1.5 font-sans text-[12px] font-normal text-gray-700 focus:border-[#D31126] focus:bg-white focus:outline-none transition-colors"
                       >
-                        <option value="">Choose Program</option>
-                        <option value="B.Tech">B.Tech</option>
-                        <option value="MBA">MBA</option>
-                        <option value="BBA">BBA</option>
-                        <option value="BCA">BCA</option>
-                        <option value="B.Pharmacy">B.Pharmacy</option>
-                        <option value="B.Sc Nursing">B.Sc Nursing</option>
-                        <option value="LLB">BA LLB / LLB</option>
+                        {PROGRAM_OPTIONS.map((prog) => (
+                          <option key={prog} value={prog}>
+                            {prog}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -329,17 +337,13 @@ export default function HeroSection() {
                         }
                         className="w-full rounded-md bg-[#F3F4F6] border border-transparent px-2.5 py-1.5 font-sans text-[12px] font-normal text-gray-700 focus:border-[#D31126] focus:bg-white focus:outline-none transition-colors"
                       >
-                        <option value="">Select Specialization</option>
-                        <option value="Computer Science & Engineering">
-                          Computer Science &amp; Engg.
-                        </option>
-                        <option value="Artificial Intelligence & ML">
-                          AI &amp; Machine Learning
-                        </option>
-                        <option value="Finance & Marketing">
-                          Finance &amp; Marketing
-                        </option>
-                        <option value="General">General</option>
+                        {(
+                          PROGRAM_SPECIALIZATIONS[formData.program] ?? []
+                        ).map((spec) => (
+                          <option key={spec} value={spec}>
+                            {spec}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>

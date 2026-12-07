@@ -55,32 +55,34 @@ const STEPS: StepItem[] = [
 
 export default function JourneySteps() {
   return (
-    <section className="relative w-full overflow-hidden py-16 sm:py-20 bg-[#F9F6F5]">
-      {/* Background Campus Photo */}
-      <Image
-        src="/journey/bg.webp"
-        alt="Students walking on Rayat Bahra Professional University campus"
-        fill
-        sizes="100vw"
-        className="object-cover object-right"
-      />
+    <section className="relative w-full overflow-hidden py-16 sm:py-20 bg-[#0B1120]">
+      {/* Background Campus Photo Shifted Right */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[82%] translate-x-6 sm:translate-x-12">
+        <Image
+          src="/journey/bg.webp"
+          alt="Students walking on Rayat Bahra University campus"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
 
-      {/* Soft Left-to-Right White/Cream Gradient Overlay for Readability */}
+      {/* Transparent Left-to-Right Dark Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FBF7F6]/95 via-[#FBF7F6]/80 to-[#FBF7F6]/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090E1A]/90 via-[#090E1A]/75 to-[#090E1A]/45"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading & Subtitle */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="font-display text-2xl sm:text-3xl md:text-[34px] text-[#0F172A] tracking-tight leading-snug">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-[34px] text-white tracking-tight leading-snug">
             <span className="font-bold">Your Journey to</span>{' '}
             <span className="font-normal">
               Rayat Bahra University Starts Here
             </span>
           </h2>
-          <p className="mt-2.5 font-sans text-[14px] font-normal text-[#475569] leading-relaxed max-w-xl mx-auto">
+          <p className="mt-2.5 font-sans text-[14px] font-normal text-gray-200 leading-relaxed max-w-xl mx-auto">
             A fast, transparent, 4-step digital pathway designed for seamless application,
             fast verification, and immediate provisional seat lock.
           </p>
@@ -98,7 +100,7 @@ export default function JourneySteps() {
                 />
               )}
 
-              <div className="w-full rounded-2xl bg-white/95 backdrop-blur-xs border border-gray-100 p-6 shadow-[0_8px_28px_rgba(0,0,0,0.06)] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="w-full rounded-2xl bg-white/95 backdrop-blur-xs border border-white/20 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.28)] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   {/* Number Badge */}
                   <div
@@ -142,14 +144,15 @@ export default function JourneySteps() {
 
         {/* Bottom CTA Button & Trust Indicators */}
         <div className="mt-10 text-center">
-          <a
-            href="#apply-form"
-            className="inline-flex items-center justify-center rounded-lg bg-[#D31126] px-7 py-3.5 font-display text-[12px] font-bold uppercase tracking-wider text-white shadow-md hover:bg-[#b50e20] transition-colors"
+          <button
+            type="button"
+            data-open-apply-modal
+            className="inline-flex items-center justify-center rounded-lg bg-[#D31126] px-7 py-3.5 font-display text-[12px] font-bold uppercase tracking-wider text-white shadow-md hover:bg-[#b50e20] transition-colors cursor-pointer"
           >
             APPLY TODAY (TAKES ONLY 3-5 MINS)
-          </a>
+          </button>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-sans text-[12px] font-medium text-gray-600">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-sans text-[12px] font-medium text-gray-200">
             <span>100% Paperless Process</span>
             <span className="text-gray-400">•</span>
             <span>24/7 Secure Document Confirmation</span>

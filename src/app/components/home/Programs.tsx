@@ -17,75 +17,152 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
     {
       id: 'uset',
       name: 'University School of Engineering & Technology (USET)',
-      degreeCountLabel: '14 Degrees',
+      degreeCountLabel: '9 Degrees',
       courses: [
-        'B.Tech Mechanical Engineering',
-        'B.Tech Civil Engineering',
-        'B.Tech Mechatronics Engineering',
-        'B.Tech Electronics & Communication Engineering',
-        'B.Tech Electrical Engineering',
-        'B.Tech Internet of Things (IOT)',
-        'B.Tech Automobile Engineering',
-        'B.Tech Biomedical Engineering',
-        'B.Tech Artificial Intelligence & Machine Learning',
+        'B.Tech. Civil Engineering',
+        'B.Tech. Civil Engineering with AI & Geo-Informatics',
+        'B.Tech. Mechanical Engineering',
+        'B.Tech. Mechatronics Engineering',
+        'B.Tech. Electrical Engineering',
+        'B.Tech. Electronics & Communication Engineering',
+        'B.Tech. Internet of Things (IoT)',
+        'B.Tech. Automobile Engineering',
+        'B.Tech. Biomedical Engineering',
       ],
     },
     {
       id: 'usc',
       name: 'University School of Computing (USC)',
-      degreeCountLabel: '8 Degrees',
+      degreeCountLabel: '12 Degrees',
       courses: [
-        'B.Tech Computer Science & Engineering',
-        'B.Tech CSE (Artificial Intelligence & Data Science)',
-        'B.Tech CSE (Cyber Security & Forensics)',
+        'B.Tech. Computer Science & Engineering',
+        'B.Tech. CSE (Artificial Intelligence & Machine Learning)',
+        'B.Tech. CSE (Artificial Intelligence & Data Science)',
+        'B.Tech. CSE (Cyber Security & Forensics)',
         'BCA (Bachelor of Computer Applications)',
-        'BCA (Hons.) Data Science & AI',
-        'B.Sc. Information Technology',
-      ],
-    },
-    {
-      id: 'usp',
-      name: 'University School of Polytechnic (USP)',
-      degreeCountLabel: '6 Degrees',
-      courses: [
-        'B.Voc. Automobile Services',
-        'B.Voc. Construction & Building Technology',
-        'B.Voc. Renewable Energy Technology',
-        'B.Voc. Software Development',
-      ],
-    },
-    {
-      id: 'pharmacy',
-      name: 'School of Pharmaceutical Sciences',
-      degreeCountLabel: '4 Degrees',
-      courses: [
-        'B.Pharmacy (Bachelor of Pharmacy)',
-        'B.Pharmacy (Lateral Entry)',
-        'Pharm.D (Doctor of Pharmacy)',
+        'BCA (Hons. with Research)',
+        'BCA (Artificial Intelligence)',
+        'BCA (Cyber Security)',
+        'BCA (Data Science)',
+        'BCA (Full Stack Development)',
+        'B.Sc. Information Technology (IT)',
+        'BCA + MCA / BCA + MBA (Integrated)',
       ],
     },
     {
       id: 'usms',
       name: 'University School of Management Studies (USMS)',
-      degreeCountLabel: '12 Degrees',
+      degreeCountLabel: '8 Degrees',
       courses: [
         'BBA (Bachelor of Business Administration)',
+        'BBA - International Business',
         'BBA with Finance & FinTech',
-        'BBA with Digital Marketing',
         'BBA with Business Analytics',
+        'BBA with Digital Marketing',
         'BBA with Human Resource Management',
+        'B.Com (Bachelor of Commerce)',
         'B.Com (Hons.) Accounting & Finance',
       ],
     },
     {
-      id: 'usathm',
-      name: 'University School of Airlines Tourism & Hotel Management (USATHM)',
+      id: 'usps',
+      name: 'University School of Pharmaceutical Sciences (USPS)',
+      degreeCountLabel: '4 Degrees',
+      courses: [
+        'B.Pharmacy (4-Year Degree)',
+        'B.Pharmacy (Lateral Entry)',
+        'B.Pharmacy (Practice - 2-Year Course)',
+        'Pharm.D (Doctor of Pharmacy)',
+      ],
+    },
+    {
+      id: 'usahs',
+      name: 'University School of Allied Health Sciences (USAHS)',
+      degreeCountLabel: '7 Degrees',
+      courses: [
+        'Bachelor in Medical Laboratory Science (BMLS)',
+        'Bachelor in Optometry',
+        'B.Sc. in Forensic Science',
+        'Bachelor in Dialysis Therapy Technology',
+        'Bachelor in Operation Theatre Technology',
+        'Bachelor in Radiology & Imaging Technology',
+        'Bachelor of Physiotherapy (BPT)',
+      ],
+    },
+    {
+      id: 'uss',
+      name: 'University School of Sciences (USS)',
+      degreeCountLabel: '6 Degrees',
+      courses: [
+        'B.Sc. (Hons.) Non-Medical',
+        'B.Sc. (Hons.) Physics',
+        'B.Sc. (Hons.) Chemistry',
+        'B.Sc. (Hons.) Mathematics',
+        'B.Sc. (Hons.) Data Science & Computing',
+        'B.Sc. (Hons.) Computer Science',
+      ],
+    },
+    {
+      id: 'usls',
+      name: 'University School of Law & Legal Studies',
+      degreeCountLabel: '4 Degrees',
+      courses: [
+        'B.A. LL.B. (5-Year Integrated)',
+        'B.Com. LL.B. (5-Year Integrated)',
+        'BBA LL.B. (5-Year Integrated)',
+        'LL.B. (3-Year Program)',
+      ],
+    },
+    {
+      id: 'ustahm',
+      name: 'University School of Tourism, Airlines & Hotel Management',
       degreeCountLabel: '5 Degrees',
       courses: [
-        'BHMCT (Bachelor of Hotel Management & Catering Technology)',
-        'B.Sc. Airlines, Tourism & Hospitality Management',
-        'BBA Tourism & Event Management',
-        'B.Sc. Culinary Arts',
+        'Bachelor in Hotel Management & Catering Technology (BHMCT)',
+        'BHMCT (Lateral Entry)',
+        'Bachelor in Hotel Management (BHM)',
+        'Bachelor in Tourism & Travel Management (BTTM)',
+        'B.Sc. (Airlines & Airport Management)',
+      ],
+    },
+    {
+      id: 'usss',
+      name: 'University School of Social Sciences (USSS)',
+      degreeCountLabel: '5 Degrees',
+      courses: [
+        'Bachelor of Arts (B.A.) with Specialisations',
+        'B.A. (Hons.) Psychology',
+        'B.A. (Hons.) Political Science',
+        'B.A. (Hons.) Sociology & Public Administration',
+        'B.A. (Digital Media & Liberal Arts)',
+      ],
+    },
+    {
+      id: 'use',
+      name: 'University School of Education (USE)',
+      degreeCountLabel: '3 Degrees',
+      courses: [
+        'B.A. B.Ed. (Secondary Stage – 4-Year ITEP)',
+        'B.Sc. B.Ed. (Secondary Stage – 4-Year ITEP)',
+        'B.Ed. (Bachelor of Education)',
+      ],
+    },
+    {
+      id: 'usas',
+      name: 'University School of Agricultural Sciences (USAS)',
+      degreeCountLabel: '2 Degrees',
+      courses: [
+        'B.Sc. (Hons.) Agriculture',
+        'B.Sc. Food Science & Technology',
+      ],
+    },
+    {
+      id: 'usjmc',
+      name: 'School of Journalism & Mass Communication',
+      degreeCountLabel: '2 Degrees',
+      courses: [
+        'Bachelor of Journalism and Mass Communication (BJMC)',
+        'B.A. Digital Journalism & Media Production',
       ],
     },
   ],
@@ -93,12 +170,12 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
     {
       id: 'pg-uset',
       name: 'University School of Engineering & Technology (USET)',
-      degreeCountLabel: '6 Degrees',
+      degreeCountLabel: '4 Degrees',
       courses: [
-        'M.Tech Computer Science & Engineering',
-        'M.Tech Mechanical Engineering',
-        'M.Tech Civil Engineering',
-        'M.Tech Electronics & Communication Engineering',
+        'M.Tech. Mechanical Engineering',
+        'M.Tech. Civil Engineering',
+        'M.Tech. Electrical Engineering',
+        'M.Tech. Electronics & Communication Engineering',
       ],
     },
     {
@@ -106,16 +183,18 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
       name: 'University School of Computing (USC)',
       degreeCountLabel: '4 Degrees',
       courses: [
+        'M.Tech. Computer Science & Engineering',
         'MCA (Master of Computer Applications)',
         'MCA (Artificial Intelligence & Machine Learning)',
-        'M.Sc. Information Technology',
+        'M.Sc. Information Technology (M.Sc. IT)',
       ],
     },
     {
       id: 'pg-usms',
       name: 'University School of Management Studies (USMS)',
-      degreeCountLabel: '10 Degrees',
+      degreeCountLabel: '7 Degrees',
       courses: [
+        'MBA - International Business (Flagship)',
         'MBA (Dual Specialization)',
         'MBA Finance & Financial Analytics',
         'MBA Marketing & Digital Marketing',
@@ -125,8 +204,8 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
       ],
     },
     {
-      id: 'pg-pharmacy',
-      name: 'School of Pharmaceutical Sciences',
+      id: 'pg-usps',
+      name: 'University School of Pharmaceutical Sciences (USPS)',
       degreeCountLabel: '3 Degrees',
       courses: [
         'M.Pharmacy (Pharmaceutics)',
@@ -134,12 +213,63 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
         'M.Pharmacy (Pharmaceutical Chemistry)',
       ],
     },
+    {
+      id: 'pg-usahs',
+      name: 'University School of Allied Health Sciences (USAHS)',
+      degreeCountLabel: '4 Degrees',
+      courses: [
+        'Master of Medical Laboratory Science (Medical Microbiology)',
+        'M.Sc. Clinical Embryology',
+        'M.Sc. Forensic Science',
+        'Master of Physiotherapy (MPT)',
+      ],
+    },
+    {
+      id: 'pg-uss',
+      name: 'University School of Sciences (USS)',
+      degreeCountLabel: '3 Degrees',
+      courses: [
+        'M.Sc. Physics',
+        'M.Sc. Chemistry',
+        'M.Sc. Mathematics',
+      ],
+    },
+    {
+      id: 'pg-ustahm',
+      name: 'University School of Tourism, Airlines & Hotel Management',
+      degreeCountLabel: '1 Degree',
+      courses: [
+        'MBA (Tourism and Hospitality Management)',
+      ],
+    },
+    {
+      id: 'pg-usas',
+      name: 'University School of Agricultural Sciences (USAS)',
+      degreeCountLabel: '4 Degrees',
+      courses: [
+        'M.Sc. Agriculture (Agronomy)',
+        'M.Sc. Agriculture (Horticulture - Vegetable Science)',
+        'M.Sc. Agriculture (Plant Pathology)',
+        'MBA (Agri-Business Management)',
+      ],
+    },
+    {
+      id: 'pg-usss',
+      name: 'University School of Social Sciences & Education',
+      degreeCountLabel: '4 Degrees',
+      courses: [
+        'M.A. Psychology',
+        'M.A. Political Science',
+        'M.A. Economics',
+        'M.Ed. (Master of Education)',
+      ],
+    },
   ],
   DIPLOMA: [
     {
       id: 'dip-usp',
       name: 'University School of Polytechnic (USP)',
-      degreeCountLabel: '6 Diplomas',
+      degreeCountLabel: '5 Diplomas',
       courses: [
         'Diploma in Computer Science & Engineering',
         'Diploma in Mechanical Engineering',
@@ -149,27 +279,108 @@ const PROGRAM_DATA: Record<ProgramLevelKey, SchoolPrograms[]> = {
       ],
     },
     {
-      id: 'dip-pharmacy',
-      name: 'School of Pharmaceutical Sciences',
-      degreeCountLabel: '2 Diplomas',
+      id: 'dip-ustahm',
+      name: 'University School of Tourism, Airlines & Hotel Management',
+      degreeCountLabel: '6 Diplomas',
+      courses: [
+        'Diploma (Culinary Arts)',
+        'Diploma (Airlines Cabin Crew & Hospitality)',
+        'Diploma in Food Production',
+        'Diploma in Bar Tending',
+        'PG Diploma (Travel and Tourism Management)',
+        'Certificate in French Language',
+      ],
+    },
+    {
+      id: 'dip-usahs',
+      name: 'University School of Allied Health Sciences (USAHS)',
+      degreeCountLabel: '3 Diplomas',
+      courses: [
+        'Diploma in Medical Lab Technology (DMLT)',
+        'Diploma in Operation Theatre Technology',
+        'PG Diploma in Healthcare Hygiene & Housekeeping Aide',
+      ],
+    },
+    {
+      id: 'dip-usps',
+      name: 'University School of Pharmaceutical Sciences (USPS)',
+      degreeCountLabel: '1 Diploma',
       courses: [
         'D.Pharmacy (Diploma in Pharmacy)',
-        'Diploma in Medical Lab Technology (DMLT)',
+      ],
+    },
+    {
+      id: 'dip-usc',
+      name: 'University School of Computing (USC)',
+      degreeCountLabel: '1 Diploma',
+      courses: [
+        'Post Graduate Diploma in Computer Applications (PGDCA)',
       ],
     },
   ],
   PHD: [
     {
-      id: 'phd-all',
-      name: 'Doctoral & Research Programs',
-      degreeCountLabel: '10 Disciplines',
+      id: 'phd-uset',
+      name: 'School of Engineering & Technology',
+      degreeCountLabel: '6 Disciplines',
       courses: [
-        'Ph.D. in Engineering & Technology',
-        'Ph.D. in Computer Science & Applications',
-        'Ph.D. in Management & Commerce',
-        'Ph.D. in Pharmaceutical Sciences',
-        'Ph.D. in Applied Sciences',
-        'Ph.D. in Law & Legal Studies',
+        'Ph.D. (Bio-Medical Engineering)',
+        'Ph.D. (Civil Engineering)',
+        'Ph.D. (Electrical Engineering)',
+        'Ph.D. (Electronics and Communication Engineering)',
+        'Ph.D. (Information Technology)',
+        'Ph.D. (Mechanical Engineering)',
+      ],
+    },
+    {
+      id: 'phd-usc',
+      name: 'School of Computing & Management',
+      degreeCountLabel: '3 Disciplines',
+      courses: [
+        'Ph.D. (Computer Science & Applications)',
+        'Ph.D. (Management Studies)',
+        'Ph.D. (Commerce & Economics)',
+      ],
+    },
+    {
+      id: 'phd-uss',
+      name: 'School of Sciences & Pharmaceutical Sciences',
+      degreeCountLabel: '4 Disciplines',
+      courses: [
+        'Ph.D. (Physics)',
+        'Ph.D. (Chemistry)',
+        'Ph.D. (Mathematics)',
+        'Ph.D. (Pharmaceutical Sciences)',
+      ],
+    },
+    {
+      id: 'phd-usahs',
+      name: 'School of Allied & Health Sciences',
+      degreeCountLabel: '8 Disciplines',
+      courses: [
+        'Ph.D. (ART & Clinical Embryology)',
+        'Ph.D. (Clinical Embryology)',
+        'Ph.D. (Cancer Biology)',
+        'Ph.D. (Stem Cell & Regenerative Medicine)',
+        'Ph.D. (Forensic Science)',
+        'Ph.D. (Pathology)',
+        'Ph.D. (Anthropology)',
+        'Ph.D. (Nutrigenetics)',
+      ],
+    },
+    {
+      id: 'phd-usss',
+      name: 'School of Social Sciences, Education & Arts',
+      degreeCountLabel: '8 Disciplines',
+      courses: [
+        'Ph.D. (Political Science)',
+        'Ph.D. (Public Administration)',
+        'Ph.D. (Library Science)',
+        'Ph.D. (Economics)',
+        'Ph.D. (Physical Education)',
+        'Ph.D. (Police Administration)',
+        'Ph.D. (Fine Arts)',
+        'Ph.D. (Music)',
       ],
     },
   ],
@@ -272,25 +483,27 @@ export default function Programs() {
                   {activeSchool.degreeCountLabel}
                 </span>
               </div>
-
-              <ul className="mt-4 space-y-2.5 max-h-[290px] overflow-y-auto pr-1">
-                {activeSchool.courses.map((course) => (
-                  <li key={course}>
-                    <a
-                      href="#apply-form"
-                      className="group flex items-start gap-2.5 font-sans text-[12px] font-normal text-gray-200 hover:text-white transition-colors"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5 text-[#E31E24] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" />
-                      <span className="leading-snug">{course}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-4 space-y-2.5 max-h-[290px] overflow-y-auto pr-1">
+                                {activeSchool.courses.map((course) => (
+                                  <li key={course}>
+                                    <button
+                                      type="button"
+                                      data-open-apply-modal
+                                      data-specialization={course}
+                                      className="group flex w-full items-start gap-2.5 text-left font-sans text-[12px] font-normal text-gray-200 hover:text-white transition-colors cursor-pointer"
+                                    >
+                                      <ChevronRight className="w-3.5 h-3.5 text-[#E31E24] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" />
+                                      <span className="leading-snug">{course}</span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
             </div>
           </div>
         </div>
 
         {/* Bottom Dark Counselor CTA Strip */}
+{/* Bottom Dark Counselor CTA Strip */}
         <div className="mt-6 rounded-xl bg-[#11141C] px-5 py-4 sm:px-8 sm:py-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <h3 className="font-display text-sm sm:text-base font-bold text-white">
@@ -300,12 +513,13 @@ export default function Programs() {
               Our professional counselors are ready to evaluate your career goals.
             </p>
           </div>
-          <a
-            href="#apply-form"
-            className="shrink-0 rounded-md bg-[#E31E24] px-6 py-2.5 font-display text-[12px] font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors"
+          <button
+            type="button"
+            data-open-apply-modal
+            className="shrink-0 rounded-md bg-[#E31E24] px-6 py-2.5 font-display text-[12px] font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors cursor-pointer"
           >
             Apply Now
-          </a>
+          </button>
         </div>
       </div>
     </section>

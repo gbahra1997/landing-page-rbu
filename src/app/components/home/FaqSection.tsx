@@ -10,9 +10,9 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    question: 'What is the eligibility requirement for RBGSET 2026?',
+    question: 'What is the eligibility requirement for RBGSET 2027?',
     answer:
-      'Candidates appearing in or having passed 10+2 examinations with a minimum of 45-50% aggregate marks (depending on chosen discipline) from any recognized educational board are eligible to sit for RBGSET 2026 for scholarship tiers up to 100%.',
+      'Candidates appearing in or having passed 10+2 examinations with a minimum of 45-50% aggregate marks (depending on chosen discipline) from any recognized educational board are eligible to sit for RBGSET 2027 for scholarship tiers up to 100%.',
   },
   {
     question: 'Are Rayat Bahra University degrees recognized nationally and abroad?',

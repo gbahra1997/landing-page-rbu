@@ -60,7 +60,7 @@ export default function Footer() {
         {/* Bottom Copyright Row */}
         <div className="mt-16 sm:mt-20">
           <p className="font-sans text-[12px] font-normal text-gray-400">
-            Copyright © 2026 All Rights Reserved by Rayat Bahra University
+            Copyright © 2027 All Rights Reserved by Rayat Bahra University
           </p>
         </div>
       </div>

@@ -9,21 +9,21 @@ interface InfraCardItem {
 
 const INFRA_CARDS: InfraCardItem[] = [
   {
-    image: '/infra/1.webp',
+    image: '/infra/2.webp',
     title: '120+ Advanced Labs',
     description:
       'Quantum computing clusters, AI development suites, robotics testbeds, and biomedical instrumentation.',
     tag: 'EXPLORE RESEARCH BAYS',
   },
   {
-    image: '/infra/2.webp',
+    image: '/infra/3.webp',
     title: '24/7 Digital Library',
     description:
       'Over 250,000 physical volumes, seamless access to IEEE, Springer, and global open-access repositories.',
     tag: 'LEARNING COMMONS',
   },
   {
-    image: '/infra/3.webp',
+    image: '/infra/1.webp',
     title: 'Olympic Sports Arena',
     description:
       'Full-size athletic tracks, badminton arenas, multi-turf football stadium, and professional indoor gymnasium.',
@@ -50,7 +50,7 @@ export default function Infrastructure() {
           </h2>
           <p className="mt-2.5 font-sans text-[14px] font-normal text-[#475569] leading-relaxed max-w-xl mx-auto">
             Known for its academic excellence, cutting-edge research, and industry
-            immersion, Rayat Bahra Professional University boasts world-class
+            immersion, Rayat Bahra University boasts world-class
             infrastructure sprawling over an expansive green campus.
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function Infrastructure() {
             <div className="relative min-h-[280px] sm:min-h-[320px] flex-1 w-full">
               <Image
                 src="/infra/girl.webp"
-                alt="Rayat Bahra Professional University student on campus"
+                alt="Rayat Bahra University student on campus"
                 fill
                 sizes="(max-width: 1024px) 100vw, 420px"
                 className="object-cover object-top"

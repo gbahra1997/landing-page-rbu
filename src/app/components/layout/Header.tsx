@@ -17,7 +17,7 @@ export default function Header({ onOpenSignIn }: HeaderProps) {
           <div className="relative h-10 w-36 sm:h-12 sm:w-48">
             <Image
               src="/header/logo.webp"
-              alt="Rayat Bahra Professional University"
+              alt="Rayat Bahra University"
               fill
               priority
               sizes="(max-width: 640px) 144px, 192px"
@@ -38,13 +38,14 @@ export default function Header({ onOpenSignIn }: HeaderProps) {
             <span className="font-bold text-gray-900">Sign In</span>
           </button>
 
-          <a
-            href="#apply-form"
-            className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-4 sm:px-6 py-2.5 font-display font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors"
+          <button
+            type="button"
+            data-open-apply-modal
+            className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-4 sm:px-6 py-2.5 font-display font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors cursor-pointer"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shrink-0" />
             <span>APPLY NOW 2027</span>
-          </a>
+          </button>
         </div>
       </div>
     </header>

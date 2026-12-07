@@ -25,7 +25,7 @@ const METRICS: MetricItem[] = [
     accent: 'red',
   },
   {
-    value: '2,500+',
+    value: '3,000+',
     title: 'Hostel Capacity',
     subtitle: 'Secure Campus Residencies',
     accent: 'cream',
