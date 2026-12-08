@@ -1,53 +1,178 @@
+// 'use client';
+
+// import Image from 'next/image';
+// import Link from 'next/link';
+// import { User } from 'lucide-react';
+
+// interface HeaderProps {
+//   onOpenSignIn?: () => void;
+// }
+
+// export default function Header({ onOpenSignIn }: HeaderProps) {
+//   return (
+//     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+//         {/* Left: University Logo */}
+//         <Link href="/" className="flex items-center shrink-0">
+//           <div className="relative h-10 w-36 sm:h-12 sm:w-48">
+//             <Image
+//               src="/header/logo.webp"
+//               alt="Rayat Bahra University"
+//               fill
+//               priority
+//               sizes="(max-width: 640px) 144px, 192px"
+//               className="object-contain object-left"
+//             />
+//           </div>
+//         </Link>
+
+//         {/* Right: Sign In & Apply Now 2027 Buttons */}
+//         <div className="flex items-center gap-2.5 sm:gap-3.5 text-[12px] leading-none">
+//           <button
+//             type="button"
+//             onClick={onOpenSignIn}
+//             className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-gray-200 bg-white px-3.5 sm:px-4 py-2.5 font-sans text-gray-600 shadow-2xs hover:border-gray-300 hover:bg-gray-50 transition-colors cursor-pointer"
+//           >
+//             <User className="w-4 h-4 text-gray-500 shrink-0" />
+//             <span className="hidden sm:inline font-normal">Existing User?</span>
+//             <span className="font-bold text-gray-900">Sign In</span>
+//           </button>
+
+//           <button
+//             type="button"
+//             data-open-apply-modal
+//             className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-4 sm:px-6 py-2.5 font-display font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors cursor-pointer"
+//           >
+//             <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shrink-0" />
+//             <span>APPLY NOW 2027</span>
+//           </button>
+//         </div>
+//       </div>
+//     </header>
+//   );
+// }
+
+
+
+
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { User } from 'lucide-react';
+import { User, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onOpenSignIn?: () => void;
 }
 
+const MOBILE_NAV_LINKS = [
+  { label: 'Courses Offered', href: '#courses' },
+  { label: 'RBGSET Scholarships', href: '#rbgset' },
+  { label: 'Campus Life', href: '#campus-life' },
+  { label: 'Infrastructure', href: '#infrastructure' },
+  { label: 'Apply Online', href: '#apply-form' },
+];
+
 export default function Header({ onOpenSignIn }: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: University Logo */}
         <Link href="/" className="flex items-center shrink-0">
-          <div className="relative h-10 w-36 sm:h-12 sm:w-48">
+          <div className="relative h-10 w-32 sm:h-12 sm:w-48">
             <Image
               src="/header/logo.webp"
               alt="Rayat Bahra University"
               fill
               priority
-              sizes="(max-width: 640px) 144px, 192px"
+              sizes="(max-width: 640px) 128px, 192px"
               className="object-contain object-left"
             />
           </div>
         </Link>
 
-        {/* Right: Sign In & Apply Now 2027 Buttons */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 text-[12px] leading-none">
+        {/* MOBILE RIGHT CONTROLS (< sm): Solid APPLY NOW Pill + Circular Hamburger */}
+        <div className="flex sm:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-open-apply-modal
+            className="inline-flex items-center justify-center rounded-full bg-[#B91C1C] px-4 py-2.5 font-display text-[11px] font-bold uppercase tracking-wider text-white shadow-xs active:scale-95 transition-transform cursor-pointer"
+          >
+            APPLY NOW
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+          </button>
+        </div>
+
+        {/* DESKTOP RIGHT CONTROLS (sm and above - Unchanged) */}
+        <div className="hidden sm:flex items-center gap-3.5 text-[12px] leading-none">
           <button
             type="button"
             onClick={onOpenSignIn}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-gray-200 bg-white px-3.5 sm:px-4 py-2.5 font-sans text-gray-600 shadow-2xs hover:border-gray-300 hover:bg-gray-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 font-sans text-gray-600 shadow-2xs hover:border-gray-300 hover:bg-gray-50 transition-colors cursor-pointer"
           >
             <User className="w-4 h-4 text-gray-500 shrink-0" />
-            <span className="hidden sm:inline font-normal">Existing User?</span>
+            <span className="font-normal">Existing User?</span>
             <span className="font-bold text-gray-900">Sign In</span>
           </button>
 
           <button
             type="button"
             data-open-apply-modal
-            className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-4 sm:px-6 py-2.5 font-display font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#E31E24] px-6 py-2.5 font-display font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#c8191e] transition-colors cursor-pointer"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shrink-0" />
             <span>APPLY NOW 2027</span>
           </button>
         </div>
       </div>
+
+      {/* MOBILE DROPDOWN MENU */}
+      {mobileMenuOpen && (
+        <div className="sm:hidden border-t border-gray-100 bg-white px-4 pt-3 pb-5 shadow-lg">
+          <nav className="flex flex-col divide-y divide-gray-100">
+            {MOBILE_NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-3 font-display text-[13px] font-semibold text-[#0F172A] hover:text-[#B91C1C] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {onOpenSignIn && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSignIn();
+              }}
+              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-[#F8FAFC] py-2.5 font-sans text-[12.5px] font-semibold text-[#0F172A] cursor-pointer"
+            >
+              <User className="w-4 h-4 text-gray-500" />
+              <span>Existing User? Sign In</span>
+            </button>
+          )}
+        </div>
+      )}
     </header>
   );
 }

@@ -1,19 +1,19 @@
+// import Image from 'next/image';
 // import { Check, Star } from 'lucide-react';
 
 // export default function HighlightsStrip() {
 //   return (
 //     <section className="w-full bg-white py-6 sm:py-8">
 //       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-//         {/* Outer Rounded Container with Subtle Gradient & Border */}
-//         <div className="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-gradient-to-r from-[#FDF4F5] via-[#FAFBFD] to-[#F2F6FC] p-5 sm:p-6 lg:px-8 lg:py-6 shadow-xs">
-//           {/* Decorative Soft Radial Circles */}
-//           <div
-//             aria-hidden="true"
-//             className="pointer-events-none absolute -left-10 -top-12 h-48 w-48 rounded-full bg-[#F8D7DA]/40 blur-xl"
-//           />
-//           <div
-//             aria-hidden="true"
-//             className="pointer-events-none absolute -right-10 -bottom-12 h-48 w-48 rounded-full bg-[#DBEAFE]/50 blur-xl"
+//         {/* Outer Rounded Container with Background Image & Border */}
+//         <div className="relative overflow-hidden rounded-2xl border border-gray-200/80 p-5 sm:p-6 lg:px-8 lg:py-6 shadow-xs">
+//           {/* Background Image */}
+//           <Image
+//             src="/strip/bg.webp"
+//             alt=""
+//             fill
+//             sizes="(max-width: 1280px) 100vw, 1280px"
+//             className="object-cover object-center"
 //           />
 
 //           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -144,12 +144,14 @@
 
 
 
+
+
 import Image from 'next/image';
 import { Check, Star } from 'lucide-react';
 
 export default function HighlightsStrip() {
   return (
-    <section className="w-full bg-white py-6 sm:py-8">
+    <section className="hidden lg:block w-full bg-white py-6 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Outer Rounded Container with Background Image & Border */}
         <div className="relative overflow-hidden rounded-2xl border border-gray-200/80 p-5 sm:p-6 lg:px-8 lg:py-6 shadow-xs">
