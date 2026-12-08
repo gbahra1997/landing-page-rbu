@@ -30,15 +30,16 @@ export default function HomePage() {
         {/* Main Landing Content */}
         <main className="flex-1">
           <HeroSection />
-          <HighlightsStrip />
-          <Recognition />
+          <HighlightsStrip />          
           <KeyHighlightMetrics />
+          <Recognition />
           <Programs />
           <Pillars />
           <AchieveBanner />
           <RbgsetTiers />
+            <JourneySteps />
           <CampusLife />
-          <JourneySteps />
+        
           <Infrastructure />
           <Testimonials />
           <Recruiters />
