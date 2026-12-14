@@ -18,6 +18,7 @@ import CtaSection from './components/home/CtaSection';
 import TopBar from './components/layout/TopBar';
 import AnnouncementBar from './components/layout/AnnouncementBar';
 import ApplyModalProvider from './components/modals/ApplyModalProvider';
+import AspirationsToReality from './components/home/AspirationsToReality';
 
 export default function HomePage() {
   return (
@@ -31,18 +32,20 @@ export default function HomePage() {
         <main className="flex-1">
           <HeroSection />
           <HighlightsStrip />          
-          <KeyHighlightMetrics />
+          {/* <KeyHighlightMetrics /> */}
+             <Recruiters />
           <Recognition />
           <Programs />
           <Pillars />
           <AchieveBanner />
           <RbgsetTiers />
+          <AspirationsToReality />
             <JourneySteps />
           <CampusLife />
         
           <Infrastructure />
           <Testimonials />
-          <Recruiters />
+       
           <FaqSection />
           <CtaSection />
         </main>

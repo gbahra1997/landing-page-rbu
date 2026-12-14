@@ -78,22 +78,22 @@ interface PillarItem {
 
 const PILLARS: PillarItem[] = [
   {
-    number: '01',
+    number: '350+',
     line1: 'Expert Faculty &',
     line2: 'Mentorship',
   },
   {
-    number: '02',
+    number: '08+',
     line1: 'World-Class',
     line2: 'Infrastructure',
   },
   {
-    number: '03',
+    number: '10k+',
     line1: 'Strong Placement',
     line2: 'Support',
   },
   {
-    number: '04',
+    number: '200+',
     line1: 'Holistic Student',
     line2: 'Development',
     mobileLine1: 'Holistic',
