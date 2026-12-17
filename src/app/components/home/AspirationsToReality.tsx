@@ -42,7 +42,7 @@ export default function AspirationsToReality() {
     <section className="relative w-full overflow-hidden bg-[#181E2C] border-t-2 border-[#C8102E] py-12 sm:py-14 md:py-16 lg:py-20">
       {/* Background Image */}
       <Image
-        src="/aspirations/bg.webp"
+        src="/home/aspirations/bg.webp"
         alt=""
         fill
         sizes="100vw"

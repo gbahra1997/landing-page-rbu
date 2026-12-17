@@ -68,8 +68,8 @@ export default function JourneySteps() {
       {/* Background Campus Photo: Full on Mobile / Right-Aligned & Top-Anchored on Tablet & Desktop */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[68%] lg:w-[62%] z-0">
         <Image
-          src="/journey/bg.webp"
-          alt="Students walking on Rayat Bahra Professional University campus"
+          src="/home/journey/bg.webp"
+          alt="Students walking on Rayat Bahra University campus"
           fill
           sizes="(max-width: 768px) 100vw, 65vw"
           className="object-cover object-top"
@@ -103,7 +103,7 @@ export default function JourneySteps() {
           <h2 className="hidden md:block font-display text-[30px] lg:text-[36px] text-[#14171F] tracking-tight leading-[1.2]">
             <span className="font-bold">Your Journey to</span>{' '}
             <span className="font-normal">
-              Rayat Bahra Professional <br className="hidden lg:inline" />
+              Rayat Bahra <br className="hidden lg:inline" />
               University Starts Here
             </span>
           </h2>

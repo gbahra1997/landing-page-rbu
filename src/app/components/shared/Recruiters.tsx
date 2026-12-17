@@ -6,25 +6,25 @@ interface RecruiterItem {
 }
 
 const ROW_1_RECRUITERS: RecruiterItem[] = [
-  { name: 'Mahindra', logo: '/recruiters/Mahindra.webp' },
-  { name: 'Tech Mahindra', logo: '/recruiters/TechMahindra.webp' },
-  { name: 'Cisco', logo: '/recruiters/Cisco.webp' },
-  { name: 'AWS', logo: '/recruiters/AWS.webp' },
-  { name: 'American Red Cross', logo: '/recruiters/AmericanRedCross.webp' },
-  { name: 'Anderson', logo: '/recruiters/Anderson.webp' },
-  { name: 'Huawei', logo: '/recruiters/Huawei.webp' },
-  { name: 'Airtel', logo: '/recruiters/Airtel.webp' },
+  { name: 'Mahindra', logo: '/home/recruiters/Mahindra.webp' },
+  { name: 'Tech Mahindra', logo: '/home/recruiters/TechMahindra.webp' },
+  { name: 'Cisco', logo: '/home/recruiters/Cisco.webp' },
+  { name: 'AWS', logo: '/home/recruiters/AWS.webp' },
+  { name: 'American Red Cross', logo: '/home/recruiters/AmericanRedCross.webp' },
+  { name: 'Anderson', logo: '/home/recruiters/Anderson.webp' },
+  { name: 'Huawei', logo: '/home/recruiters/Huawei.webp' },
+  { name: 'Airtel', logo: '/home/recruiters/Airtel.webp' },
 ];
 
 const ROW_2_RECRUITERS: RecruiterItem[] = [
-  { name: 'John Deere', logo: '/recruiters/JohnDeere.webp' },
-  { name: 'Nestlé', logo: '/recruiters/Nestle.webp' },
-  { name: 'HDFC Bank', logo: '/recruiters/HDFCBank.webp' },
-  { name: 'Zensar', logo: '/recruiters/Zensar.webp' },
-  { name: 'ICICI Bank', logo: '/recruiters/ICICIBank.webp' },
-  { name: 'Sun Pharma', logo: '/recruiters/SunPharma.webp' },
-  { name: 'Abbott', logo: '/recruiters/Abbott.webp' },
-  { name: 'Cipla', logo: '/recruiters/Cipla.webp' },
+  { name: 'John Deere', logo: '/home/recruiters/JohnDeere.webp' },
+  { name: 'Nestlé', logo: '/home/recruiters/Nestle.webp' },
+  { name: 'HDFC Bank', logo: '/home/recruiters/HDFCBank.webp' },
+  { name: 'Zensar', logo: '/home/recruiters/Zensar.webp' },
+  { name: 'ICICI Bank', logo: '/home/recruiters/ICICIBank.webp' },
+  { name: 'Sun Pharma', logo: '/home/recruiters/SunPharma.webp' },
+  { name: 'Abbott', logo: '/home/recruiters/Abbott.webp' },
+  { name: 'Cipla', logo: '/home/recruiters/Cipla.webp' },
 ];
 
 // Duplicated once per track for an exact -50% seamless infinite loop
