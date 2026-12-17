@@ -1,3 +1,4 @@
+// src/app/layout.tsx
 import type { Metadata } from 'next';
 import {
   Inter,
@@ -7,6 +8,11 @@ import {
   Playfair_Display,
   Kaushan_Script,
 } from 'next/font/google';
+import TopBar from './components/layout/TopBar';
+import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
+import AnnouncementBar from './components/layout/AnnouncementBar';
+import ApplyModalProvider from './components/modals/ApplyModalProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -53,18 +59,11 @@ export const metadata: Metadata = {
   description:
     'Apply for RBGSET 2027 and earn up to 100% merit scholarships at Rayat Bahra University.',
   icons: {
-    // icon: [{ url: '/header/favicon.webp', type: 'image/webp' }],
-    // shortcut: '/header/favicon.webp',
-    // apple: '/header/favicon.webp',
-
-     icon: [{ url: '/header/favicon.webp?v=2', type: 'image/webp' }],
-  shortcut: '/header/favicon.webp?v=2',
-  apple: '/header/favicon.webp?v=2',
-},
-
+    icon: [{ url: '/icon.png?v=3', type: 'image/png' }],
+    shortcut: '/icon.png?v=3',
+    apple: '/icon.png?v=3',
+  },
 };
-
-
 
 export default function RootLayout({
   children,
@@ -77,7 +76,21 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${outfit.variable} ${playfairDisplay.variable} ${kaushanScript.variable}`}
     >
       <body className="font-sans antialiased bg-white text-gray-900">
-        {children}
+        <ApplyModalProvider>
+          <div className="min-h-screen flex flex-col bg-white text-gray-900">
+            <TopBar />
+            {/* Top Sticky Header */}
+            <Header />
+
+            {/* Main Page Content */}
+            <main className="flex-1">{children}</main>
+
+            {/* Bottom University Footer */}
+            <Footer />
+
+            <AnnouncementBar />
+          </div>
+        </ApplyModalProvider>
       </body>
     </html>
   );
