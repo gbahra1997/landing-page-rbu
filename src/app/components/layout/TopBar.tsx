@@ -6,9 +6,9 @@ export default function TopBar() {
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-row items-center justify-between gap-2">
         {/* Left Side */}
         <div className="flex items-center gap-1.5 sm:gap-3.5 font-sans text-[10.5px] sm:text-[12px] leading-none">
-          {/* Mobile: ADMISSIONS 2026-27 • 1800-180-2040 */}
+          {/* Mobile: ADMISSIONS 2027-28 • 1800-180-2040 */}
           <span className="sm:hidden font-semibold tracking-wide text-white uppercase">
-            ADMISSIONS 2026-27
+            ADMISSIONS 2027-28
           </span>
           <span aria-hidden="true" className="sm:hidden text-white/60">
             •
