@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/Stats.tsx
+// src/app/components/btech-mtech/Stats.tsx
 'use client';
 
 interface StatCard {

@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/AdmissionsCTA.tsx
+// src/app/components/btech-mtech/AdmissionsCTA.tsx
 'use client';
 
 import Image from 'next/image';
@@ -22,7 +22,7 @@ export default function AdmissionsCTA() {
           {/* Background Image (overlay built into the image) */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="/btech-cse/cta/bg.webp"
+              src="/btech-mtech/cta/bg.webp"
               alt="Admissions 2027-28 at Rayat Bahra University"
               fill
               sizes="(max-width: 1440px) 100vw, 1440px"

@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/Alumni.tsx
+// src/app/components/btech-mtech/Alumni.tsx
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -6,15 +6,15 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const ALUMNI_IMAGES = [
-  { src: '/btech-cse/alumni/alumni-bg1.webp', alt: 'Amir Sahil - RBU Alumni' },
-  { src: '/btech-cse/alumni/alumni-bg2.webp', alt: 'RBU Alumni 2' },
-  { src: '/btech-cse/alumni/alumni-bg3.webp', alt: 'RBU Alumni 3' },
-  { src: '/btech-cse/alumni/alumni-bg4.webp', alt: 'RBU Alumni 4' },
-  { src: '/btech-cse/alumni/alumni-bg5.webp', alt: 'RBU Alumni 5' },
-  { src: '/btech-cse/alumni/alumni-bg6.webp', alt: 'RBU Alumni 6' },
-  { src: '/btech-cse/alumni/alumni-bg7.webp', alt: 'RBU Alumni 7' },
-  { src: '/btech-cse/alumni/alumni-bg8.webp', alt: 'RBU Alumni 8' },
-  { src: '/btech-cse/alumni/alumni-bg9.webp', alt: 'RBU Alumni 9' },
+  { src: '/btech-mtech/alumni/alumni-bg1.webp', alt: 'Amir Sahil - RBU Alumni' },
+  { src: '/btech-mtech/alumni/alumni-bg2.webp', alt: 'RBU Alumni 2' },
+  { src: '/btech-mtech/alumni/alumni-bg3.webp', alt: 'RBU Alumni 3' },
+  { src: '/btech-mtech/alumni/alumni-bg4.webp', alt: 'RBU Alumni 4' },
+  { src: '/btech-mtech/alumni/alumni-bg5.webp', alt: 'RBU Alumni 5' },
+  { src: '/btech-mtech/alumni/alumni-bg6.webp', alt: 'RBU Alumni 6' },
+  { src: '/btech-mtech/alumni/alumni-bg7.webp', alt: 'RBU Alumni 7' },
+  { src: '/btech-mtech/alumni/alumni-bg8.webp', alt: 'RBU Alumni 8' },
+  { src: '/btech-mtech/alumni/alumni-bg9.webp', alt: 'RBU Alumni 9' },
 ];
 
 export default function Alumni() {

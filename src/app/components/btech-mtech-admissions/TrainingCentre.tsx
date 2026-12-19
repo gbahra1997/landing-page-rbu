@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/TrainingCentre.tsx
+// src/app/components/btech-mtech/TrainingCentre.tsx
 'use client';
 
 import Image from 'next/image';
@@ -81,7 +81,7 @@ export default function TrainingCentre() {
             <div className="lg:col-span-6 w-full">
               <div className="relative w-full h-[210px] sm:h-[270px] lg:h-[300px] xl:h-[330px] rounded-tl-[48px] rounded-br-[48px] rounded-tr-none rounded-bl-none lg:rounded-tl-[72px] lg:rounded-br-[72px] overflow-hidden border-[2px] border-white bg-[#1D2432] shadow-lg">
                 <Image
-                  src="/btech-cse/training-centre/bg.webp"
+                  src="/btech-mtech/training-centre/bg.webp"
                   alt="Royal Enfield Training Center — Skill Development Center"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

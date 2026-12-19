@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/WhyChooseUs.tsx
+// src/app/components/btech-mtech/WhyChooseUs.tsx
 'use client';
 
 import Image from 'next/image';
@@ -76,7 +76,7 @@ export default function WhyChooseUs() {
             {/* Top Image: sharp corners on mobile, rounded on desktop */}
             <div className="relative w-full h-[200px] sm:h-[230px] lg:h-[220px] xl:h-[235px] rounded-none lg:rounded-[22px] overflow-hidden shadow-sm">
               <Image
-                src="/btech-cse/why-us/bg.webp"
+                src="/btech-mtech/why-us/bg.webp"
                 alt="Students working in modern engineering lab"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"

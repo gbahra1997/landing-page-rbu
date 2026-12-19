@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/ProgramsOffered.tsx
+// src/app/components/btech-mtech/ProgramsOffered.tsx
 'use client';
 
 import { useEffect, useRef, useState } from 'react';

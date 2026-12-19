@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/HeroSection.tsx
+// src/app/components/btech-mtech-admissions/HeroSection.tsx
 'use client';
 
 import { useState, type FormEvent } from 'react';
@@ -122,7 +122,7 @@ export default function HeroSection() {
       {/* Single Combined Background Image (No overlay div) */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/btech-cse/hero/full-bg.webp"
+          src="/btech-mtech/hero/full-bg.webp"
           alt="B.Tech Computer Science Hero Background"
           fill
           priority

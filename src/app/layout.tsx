@@ -7,6 +7,7 @@ import {
   Outfit,
   Playfair_Display,
   Kaushan_Script,
+  Montserrat,
 } from 'next/font/google';
 import TopBar from './components/layout/TopBar';
 import Header from './components/layout/Header';
@@ -54,6 +55,13 @@ const kaushanScript = Kaushan_Script({
   display: 'swap',
 });
 
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'Rayat Bahra University | Admissions & Scholarships 2027',
   description:
@@ -73,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${outfit.variable} ${playfairDisplay.variable} ${kaushanScript.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${outfit.variable} ${playfairDisplay.variable} ${kaushanScript.variable} ${montserrat.variable}`}
     >
       <body className="font-sans antialiased bg-white text-gray-900">
         <ApplyModalProvider>
