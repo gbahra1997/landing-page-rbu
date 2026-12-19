@@ -58,7 +58,7 @@ export default function TopBar() {
 
           <div className="hidden sm:flex items-center gap-1.5 text-[#F3E5AB]">
             <BadgeCheck className="w-4 h-4 text-[#F3E5AB] shrink-0" />
-            <span>NAAC A+ Accredited</span>
+            <span>NAAC Accredited</span>
           </div>
         </div>
       </div>

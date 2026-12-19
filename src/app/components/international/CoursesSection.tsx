@@ -3,192 +3,40 @@
 import { useState, useMemo } from 'react';
 import { Search, X, ChevronDown } from 'lucide-react';
 import { useApplyModal } from '../modals/ApplyModalProvider';
-
-interface ProgramCategory {
-  id: string;
-  title: string;
-  modalProgram?: string;
-  courses: string[];
-}
-
-const INTERNATIONAL_COURSES: ProgramCategory[] = [
-  {
-    id: '01',
-    title: 'Engineering  (B.Tech & M.Tech)',
-    modalProgram: 'B.Tech. Computer Science & Engineering (CSE)',
-    courses: [
-      'B.Tech Mechanical Engineering',
-      'B.Tech Civil Engineering',
-      'B.Tech Mechatronics Engineering',
-      'B.Tech Electronics & Communication Engineering',
-      'B.Tech Electrical Engineering',
-      'B.Tech Internet of Things (IOT)',
-      'B.Tech Automobile Engineering',
-      'B.Tech Biomedical Engineering',
-      'B.Tech Artificial Intelligence & Machine Learning',
-      'B.Tech Computer Science Engineering',
-      'B.Tech CSE (Cyber Security)',
-      'B.Tech CSE (Data Science)',
-      'B.Tech CSE (Full Stack)',
-      'B.Tech Electric Vehicle Technology',
-    ],
-  },
-  {
-    id: '02',
-    title: 'Computing(BCA/MCA)',
-    modalProgram: 'BCA / B.Sc. IT',
-    courses: [
-      'BCA (General)',
-      'BCA (Artificial Intelligence)',
-      'BCA (Cyber Security)',
-      'BCA (Data Science)',
-      'BCA (Full Stack Development)',
-      'MCA (Master of Computer Applications)',
-    ],
-  },
-  {
-    id: '03',
-    title: 'Diploma',
-    modalProgram: 'Diploma & PG Diploma Programs',
-    courses: [
-      'Diploma in Computer Science & Engineering',
-      'Diploma in Mechanical Engineering',
-      'Diploma in Civil Engineering',
-      'Diploma in Electrical Engineering',
-    ],
-  },
-  {
-    id: '04',
-    title: 'Pharma Sciences',
-    modalProgram: 'B.Pharmacy / Pharm.D',
-    courses: [
-      'B.Pharmacy (4-Year Degree)',
-      'Pharm.D (Doctor of Pharmacy)',
-      'M.Pharmacy (Pharmaceutics & Pharmacology)',
-    ],
-  },
-  {
-    id: '05',
-    title: 'Management(BBA/MBA)',
-    modalProgram: 'BBA / B.Com',
-    courses: [
-      'BBA (General)',
-      'BBA - International Business',
-      'MBA - International Business (Flagship)',
-      'MBA (Dual Specialization)',
-    ],
-  },
-  {
-    id: '06',
-    title: 'Airline & Airport Management',
-    modalProgram: 'Tourism, Airlines & Hotel Management (UG)',
-    courses: [
-      'B.Sc. (Airlines & Airport Management)',
-      'Bachelor in Tourism & Travel Management (BTTM)',
-      'Diploma in Airlines Cabin Crew & Hospitality',
-    ],
-  },
-  {
-    id: '07',
-    title: 'Legal Studies',
-    modalProgram: 'Law & Legal Studies (UG)',
-    courses: [
-      'B.A. LL.B. (5-Year Integrated)',
-      'BBA LL.B. (5-Year Integrated)',
-      'LL.B. (3-Year Program)',
-    ],
-  },
-  {
-    id: '08',
-    title: 'Biotechnology & Biosciences',
-    modalProgram: 'B.Sc. (Hons.) Sciences',
-    courses: [
-      'B.Sc. (Hons.) Biotechnology',
-      'B.Sc. (Hons.) Microbiology',
-      'M.Sc. Biotechnology',
-      'M.Sc. Clinical Embryology',
-    ],
-  },
-  {
-    id: '09',
-    title: 'Allied Health Sciences',
-    modalProgram: 'Allied Health Sciences (UG)',
-    courses: [
-      'Bachelor of Physiotherapy (BPT)',
-      'Bachelor in Medical Laboratory Science (BMLS)',
-      'Bachelor in Optometry',
-      'Bachelor in Radiology & Imaging Technology',
-      'B.Sc. in Forensic Science',
-    ],
-  },
-  {
-    id: '10',
-    title: 'Hotel Management & Tourism',
-    modalProgram: 'Tourism, Airlines & Hotel Management (UG)',
-    courses: [
-      'Bachelor in Hotel Management & Catering Technology (BHMCT)',
-      'Bachelor in Hotel Management (BHM)',
-      'Diploma in Culinary Arts / Food Production',
-    ],
-  },
-  {
-    id: '11',
-    title: 'Agricultural Sciences',
-    modalProgram: 'Agricultural Sciences (UG)',
-    courses: [
-      'B.Sc. (Hons.) Agriculture',
-      'B.Sc. Food Science & Technology',
-      'M.Sc. Agriculture (Agronomy / Horticulture)',
-    ],
-  },
-  {
-    id: '12',
-    title: 'Social Sciences & Journalism',
-    modalProgram: 'Social Sciences, Education & Journalism (UG)',
-    courses: [
-      'B.A. (Hons.) Psychology',
-      'B.A. (Hons.) Political Science',
-      'Bachelor of Journalism & Mass Communication (BJMC)',
-    ],
-  },
-];
+import { PROGRAM_CATEGORIES, ProgramCategory } from '@/app/data/programs';
 
 export default function CoursesSection() {
   const [selectedId, setSelectedId] = useState<string>(
-    INTERNATIONAL_COURSES[0].id
+    PROGRAM_CATEGORIES[0].id
   );
   const [searchQuery, setSearchQuery] = useState('');
   const { openModal } = useApplyModal();
 
-  // Filter categories & courses when user searches
-  const filteredCategories = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return INTERNATIONAL_COURSES;
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-    return INTERNATIONAL_COURSES.map((category) => {
-      const categoryMatches = category.title.toLowerCase().includes(q);
+  const filteredCategories = useMemo(() => {
+    if (!normalizedQuery) return PROGRAM_CATEGORIES;
+
+    return PROGRAM_CATEGORIES.map((category) => {
+      const categoryMatches = category.name
+        .toLowerCase()
+        .includes(normalizedQuery);
       const matchingCourses = category.courses.filter((course) =>
-        course.toLowerCase().includes(q)
+        course.toLowerCase().includes(normalizedQuery)
       );
 
-      if (categoryMatches) {
-        return category;
-      }
+      if (categoryMatches) return category;
       if (matchingCourses.length > 0) {
         return { ...category, courses: matchingCourses };
       }
       return null;
     }).filter((item): item is ProgramCategory => item !== null);
-  }, [searchQuery]);
+  }, [normalizedQuery]);
 
-  // Keep active category valid during search filtering
-  const activeCategory = useMemo(() => {
-    if (filteredCategories.length === 0) return null;
-    return (
-      filteredCategories.find((cat) => cat.id === selectedId) ??
-      filteredCategories[0]
-    );
-  }, [filteredCategories, selectedId]);
+  const activeCategory =
+    filteredCategories.find((cat) => cat.id === selectedId) ??
+    filteredCategories[0] ??
+    null;
 
   const handleCourseClick = (category: ProgramCategory, courseName: string) => {
     openModal({
@@ -211,7 +59,7 @@ export default function CoursesSection() {
       </div>
 
       {/* Main Overlapping Card Container */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-13 sm:-mt-16 lg:-mt-20">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-13 sm:-mt-16 lg:-mt-20">
         <div className="rounded-3xl bg-white border border-[#ECE8DF] shadow-[0_12px_40px_rgba(15,23,42,0.05)] p-4 sm:p-6 md:p-8 lg:p-10">
           {/* Top Search Row */}
           <div className="flex justify-end mb-5 md:mb-7">
@@ -275,7 +123,7 @@ export default function CoursesSection() {
                   >
                     {filteredCategories.map((category) => (
                       <option key={category.id} value={category.id}>
-                        {category.title}
+                        {category.name}
                       </option>
                     ))}
                   </select>
@@ -283,9 +131,12 @@ export default function CoursesSection() {
                 </div>
 
                 {activeCategory && (
-                  <div className="rounded-2xl bg-[#FAF8F4] border border-[#ECE8DF] p-4">
+                  <div
+                    key={activeCategory.id}
+                    className="rounded-2xl bg-[#FAF8F4] border border-[#ECE8DF] p-4"
+                  >
                     <h3 className="font-display text-[16px] font-bold text-[#111827] pb-3 mb-3 border-b border-[#E6E1D6]">
-                      {activeCategory.title}
+                      {activeCategory.name}
                     </h3>
 
                     <div className="flex flex-col space-y-3">
@@ -350,7 +201,7 @@ export default function CoursesSection() {
                                 isActive ? 'text-[#C81E24]' : 'text-gray-400'
                               }`}
                             >
-                              {category.id}
+                              {category.index}
                             </span>
                             <span
                               className={`font-sans text-[12.5px] truncate ${
@@ -359,7 +210,7 @@ export default function CoursesSection() {
                                   : 'font-medium text-gray-700'
                               }`}
                             >
-                              {category.title}
+                              {category.name}
                             </span>
                           </div>
 
@@ -379,12 +230,13 @@ export default function CoursesSection() {
                 {/* Right Panel: Selected Category Courses */}
                 {activeCategory && (
                   <div
+                    key={activeCategory.id}
                     role="tabpanel"
                     className="md:col-span-7 lg:col-span-8 pt-1"
                   >
                     <div className="pb-3.5 mb-3 border-b border-[#ECE8DF] flex items-center justify-between gap-2">
                       <h3 className="font-display text-[15px] lg:text-[17px] font-bold text-[#111827]">
-                        {activeCategory.title}
+                        {activeCategory.name}
                       </h3>
                       <span className="font-sans text-[11px] font-medium text-gray-400 shrink-0">
                         {activeCategory.courses.length}{' '}

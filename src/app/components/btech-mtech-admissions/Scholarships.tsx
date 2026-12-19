@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/Scholarships.tsx
+// src/app/components/btech-mtech/Scholarships.tsx
 'use client';
 
 import Image from 'next/image';
@@ -92,7 +92,7 @@ export default function Scholarships() {
             {/* RBUset Logo Image */}
             <div className="shrink-0 self-start md:self-center">
               <Image
-                src="/btech-cse/scholarships/logo.webp"
+                src="/btech-mtech/scholarships/logo.webp"
                 alt="RBUset Scholarship Entrance Test worth ₹50 Crores Scholarships"
                 width={260}
                 height={120}

@@ -1,4 +1,4 @@
-// src/app/components/btech-cse/Journey.tsx
+// src/app/components/btech-mtech/Journey.tsx
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -109,7 +109,7 @@ export default function Journey() {
       {/* Right-side Background Image (Desktop/Tablet) with Left-to-Right Black Overlay */}
       <div className="hidden sm:block absolute inset-y-0 right-0 w-[68%] lg:w-[60%] z-0 pointer-events-none select-none">
         <Image
-          src="/btech-cse/journey/bg.webp"
+          src="/btech-mtech/journey/bg.webp"
           alt="Rayat Bahra Professional University Students"
           fill
           sizes="(max-width: 1024px) 68vw, 60vw"
